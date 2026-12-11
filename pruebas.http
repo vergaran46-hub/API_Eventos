@@ -1,0 +1,48 @@
+### Registrar usuario
+POST http://127.0.0.1:8000/api/v1/auth/register/
+Content-Type: application/json
+
+{
+  "username": "organizador",
+  "email": "organizador@mail.cl",
+  "password": "ClaveSegura#2026",
+  "password2": "ClaveSegura#2026"
+}
+
+### Iniciar sesión
+POST http://127.0.0.1:8000/api/v1/auth/token/
+Content-Type: application/json
+
+{
+  "username": "organizador",
+  "password": "ClaveSegura#2026"
+}
+
+### Crear categoría (reemplazar TOKEN)
+POST http://127.0.0.1:8000/api/v1/categorias/
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "nombre": "Música"
+}
+
+### Crear evento (reemplazar TOKEN)
+POST http://127.0.0.1:8000/api/v1/eventos/
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "titulo": "Feria de la tecnología",
+  "descripcion": "Feria con charlas y stands de tecnología",
+  "lugar": "Plaza de Armas",
+  "categoria": 1,
+  "etiquetas": []
+}
+
+### Listar eventos con búsqueda
+GET http://127.0.0.1:8000/api/v1/eventos/?search=feria&page_size=10
+
+### Mis eventos (reemplazar TOKEN)
+GET http://127.0.0.1:8000/api/v1/eventos/?mios=1
+Authorization: Bearer TOKEN
