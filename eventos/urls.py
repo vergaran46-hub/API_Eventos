@@ -6,10 +6,10 @@ from . import api
 
 router = DefaultRouter()
 router.register('categorias', api.CategoriaViewSet, basename='categoria')
-router.register('etiquetas', api.EtiquetaViewSet, basename='etiqueta')
 router.register('eventos', api.EventoViewSet, basename='evento')
 
 urlpatterns = [
+    path('etiquetas/', api.EtiquetaListCreateView.as_view(), name='etiquetas'),
     path('', include(router.urls)),
     path('auth/register/', api.RegistroView.as_view(), name='registro'),
     path('auth/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),

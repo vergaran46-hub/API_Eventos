@@ -1,4 +1,4 @@
-from rest_framework import filters, generics, mixins, permissions, status, viewsets
+from rest_framework import filters, generics, permissions, status, viewsets
 from rest_framework.response import Response
 
 from .models import Categoria, Etiqueta, Evento
@@ -19,11 +19,10 @@ class CategoriaViewSet(viewsets.ModelViewSet):
         if categoria.eventos.exists():
             return Response({'detail': 'La categoría tiene eventos asociados y no se puede eliminar.'},
                             status=status.HTTP_409_CONFLICT)
-        categoria.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        return super().destroy(request, *args, **kwargs)
 
 
-class EtiquetaViewSet(mixins.ListModelMixin, mixins.CreateModelMixin, viewsets.GenericViewSet):
+class EtiquetaListCreateView(generics.ListCreateAPIView):
     queryset = Etiqueta.objects.order_by('nombre')
     serializer_class = EtiquetaSerializer
 
