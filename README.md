@@ -56,3 +56,10 @@ Parámetros de `/eventos/`: `page`, `page_size` (máximo 50), `search`, `orderin
 1. En la carpeta del front, copiar `env.local.example` como `.env.local`.
 2. Ejecutar `npm install` y `npm run dev`.
 3. Abrir `http://localhost:3000/diagnostico` con la API encendida.
+
+## Uso de IA
+
+- Herramienta: Claude (Anthropic).
+- Para qué se usó: generar la base del proyecto y el código de la API a partir de la pauta y del contrato del front, y explicar el código para poder defenderlo.
+- En qué partes: la estructura del proyecto Django, los modelos, los serializers, los viewsets, los permisos, la paginación, las rutas, la configuración de JWT y CORS, el README y el archivo de pruebas `pruebas.http`.
+- Qué se corrigió o ajustó: se simplificaron las etiquetas y el borrado de categorías para ceñirse a lo visto en clase. La API se probó con la página de diagnóstico (56 de 56 verificaciones) y a mano, con dos usuarios, comprobando el 403 al editar un evento ajeno y el 409 al eliminar una categoría con eventos.
